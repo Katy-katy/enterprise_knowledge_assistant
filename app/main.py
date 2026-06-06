@@ -79,7 +79,6 @@ Answer:
             f"Page {doc['page']} (chunk {doc['chunk_id']})"
             for doc in final_docs
         ]
-        print("Citations========================================:", citations)
 
         yield json.dumps({
             "type": "citations",

@@ -3,7 +3,6 @@ from typing import Iterator
 import json
 
 from app.llm.base import LLMClient
-from app.utils import stats
 
 
 OLLAMA_NUM_THREAD=8
@@ -43,7 +42,6 @@ class OllamaClient(LLMClient):
         except requests.RequestException as e:
             raise RuntimeError(f"Ollama request failed: {e}")
         data = response.json()
-        stats(data)
         return data.get("response", "")
 
     def generate_stream(self, prompt: str) -> Iterator[str]:

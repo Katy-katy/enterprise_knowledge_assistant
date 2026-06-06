@@ -64,7 +64,6 @@ class Orchestrator:
         for doc in candidate_docs:
             if doc["text"] in reranked_docs:
                 final_docs.append(doc)
-        print("Final docs:", len(final_docs))
         context = "\n\n".join([doc["text"] for doc in final_docs])
         prompt = f"""Answer the question using the context below.
 
